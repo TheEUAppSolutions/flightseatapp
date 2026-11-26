@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "TSDL34DMH6.com.musicai.seatmaps",
+        "paths": ["/flight", "/flight/*"]
+      }
+    ]
+  }
+}

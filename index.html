@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SeatGuru — see the seat before you book it</title>
+<meta name="description" content="SeatGuru draws the real cabin of the aircraft on your flight. Every seat scored, the sun on one side, on iPhone.">
+<link rel="canonical" href="https://flightseatapp.com/">
+<meta property="og:title" content="SeatGuru — see the seat before you book it">
+<meta property="og:description" content="The real cabin of the aircraft on your flight. Every seat scored. The sun, on one side.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://flightseatapp.com/">
+<meta name="theme-color" content="#09101c">
+<link rel="stylesheet" href="/assets/css/site.css?v=100c00d522">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="/">SeatGuru</a>
+  <nav aria-label="Pages">
+    <a href="/#cabin">The cabin</a>
+    <a href="/#sun">Sun side</a>
+    <a class="button small" href="https://apps.apple.com/app/id6824291797?ct=nav">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">SeatGuru · Flight Seat Maps</p>
+      <h1>See the seat before you book it.</h1>
+      <p class="lede">The cabin of the aircraft on your flight, drawn where the rows really sit. A score for every seat, and which side the sun is on.</p>
+      <div class="actions">
+        <a class="button" href="https://apps.apple.com/app/id6824291797?ct=hero">Download for iPhone</a>
+        <a class="textlink" href="#cabin">Try a cabin</a>
+      </div>
+    </div>
+    <figure class="night" aria-hidden="true">
+      <div class="night-sky"></div>
+      <div class="fuselage">
+        <div class="nose"></div>
+        <div class="windows">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span class="lit"></span><span class="lit"></span><span class="lit"></span><span class="lit"></span>
+        </div>
+        <div class="wing"></div>
+      </div>
+      <figcaption class="sr">A cabin at night, with the sun on the right-hand windows.</figcaption>
+    </figure>
+  </section>
+
+  <section class="points" aria-label="What the app does">
+    <article>
+      <h2>The aircraft you are actually on</h2>
+      <p>Look up the flight. SeatGuru matches the tail, or the type the airline has filed, to that airline’s cabin — not a generic diagram of the model.</p>
+    </article>
+    <article>
+      <h2>A reason for every seat</h2>
+      <p>Legroom, a missing window, the lavatory in front, an exit row. Where the airline publishes it, recline, power and Wi-Fi too. The score says why.</p>
+    </article>
+    <article>
+      <h2>The sun, on one side</h2>
+      <p>For your route and your departure, the app works out which windows the sun shines through. Useful on a daytime long haul. Useless to guess.</p>
+    </article>
+  </section>
+
+  <section class="band" id="cabin">
+    <div class="band-copy">
+      <p class="eyebrow">An illustration</p>
+      <h2>Tap a seat. Read the reason.</h2>
+      <p>This cabin is drawn for the page. It is not an airline’s map, and the scores are examples of how SeatGuru explains a seat. The maps in the app come from the airline’s own seat map and the manufacturer’s door positions.</p>
+    </div>
+    <div class="deck">
+      <div class="cabin" data-cabin>
+        <p class="cabin-label"><span>Left</span><span>Aisle</span><span>Right · sun</span></p>
+        <ol class="rows">
+          <li>
+            <span class="rowno">12</span>
+            <button type="button" class="seat good" data-name="12A" data-score="88" data-why="Window, ahead of the wing, and in the shade on this flight. A quiet row.">A</button>
+            <button type="button" class="seat mid" data-name="12B" data-score="54" data-why="Middle seat. The row is quiet, and you are still between two people.">B</button>
+            <button type="button" class="seat good" data-name="12C" data-score="74" data-why="Aisle, ahead of the wing. Easy to stand, no one to climb over.">C</button>
+            <span class="aisle" aria-hidden="true"></span>
+            <button type="button" class="seat good" data-name="12D" data-score="76" data-why="Aisle on the sunny side, ahead of the wing. The light stays out of the window seat.">D</button>
+            <button type="button" class="seat mid" data-name="12E" data-score="56" data-why="Middle seat on the sunny side. Fine row, ordinary seat.">E</button>
+            <button type="button" class="seat good is-on" data-name="12F" data-score="93" data-why="Window, ahead of the wing, with the sun on this side for most of the flight.">F</button>
+          </li>
+          <li>
+            <span class="rowno">16</span>
+            <button type="button" class="seat good" data-name="16A" data-score="84" data-why="Exit row, window. More legroom, and the shade side of this illustration.">A</button>
+            <button type="button" class="seat mid" data-name="16B" data-score="61" data-why="Exit row, middle. The legroom is real. So is the neighbour on both sides.">B</button>
+            <button type="button" class="seat good" data-name="16C" data-score="90" data-why="Exit row, aisle. The legroom people book the row for, and you can get out.">C</button>
+            <span class="aisle" aria-hidden="true"></span>
+            <button type="button" class="seat good" data-name="16D" data-score="89" data-why="Exit row, aisle, sunny side. Legroom, and the sun across the cabin.">D</button>
+            <button type="button" class="seat mid" data-name="16E" data-score="63" data-why="Exit row, middle, sunny side. More knee room than a normal middle.">E</button>
+            <button type="button" class="seat good" data-name="16F" data-score="91" data-why="Exit row window in the sun. Legroom and the view, if you want both.">F</button>
+          </li>
+          <li>
+            <span class="rowno">18</span>
+            <button type="button" class="seat poor" data-name="18A" data-score="36" data-why="Window, with the lavatory just behind. The score drops for the traffic, not the view.">A</button>
+            <button type="button" class="seat poor" data-name="18B" data-score="34" data-why="Middle, and the lavatory queue forms beside this row.">B</button>
+            <button type="button" class="seat poor" data-name="18C" data-score="40" data-why="Aisle next to the lavatory. People stop here.">C</button>
+            <span class="aisle" aria-hidden="true"></span>
+            <button type="button" class="seat poor" data-name="18D" data-score="42" data-why="Aisle on the sunny side, still next to the lavatory. The sun does not fix the queue.">D</button>
+            <button type="button" class="seat poor" data-name="18E" data-score="38" data-why="Middle seat beside the lavatory. Little to recommend it.">E</button>
+            <button type="button" class="seat poor" data-name="18F" data-score="41" data-why="Window and sun, with the lavatory behind. A nice view of a busy row.">F</button>
+          </li>
+          <li>
+            <span class="rowno">24</span>
+            <button type="button" class="seat mid" data-name="24A" data-score="58" data-why="Window over the wing. You fly above the wing rather than beside the sky.">A</button>
+            <button type="button" class="seat mid" data-name="24B" data-score="46" data-why="Middle, over the wing. The wing also blocks some of the cabin noise.">B</button>
+            <button type="button" class="seat mid" data-name="24C" data-score="64" data-why="Aisle over the wing. A steady seat, nothing special.">C</button>
+            <span class="aisle" aria-hidden="true"></span>
+            <button type="button" class="seat mid" data-name="24D" data-score="65" data-why="Aisle, sunny side, over the wing.">D</button>
+            <button type="button" class="seat mid" data-name="24E" data-score="48" data-why="Middle over the wing, on the sunny side.">E</button>
+            <button type="button" class="seat mid" data-name="24F" data-score="60" data-why="Window over the wing, in the sun. The wing takes the lower half of the view.">F</button>
+          </li>
+        </ol>
+      </div>
+      <aside class="seat-card" aria-live="polite">
+        <p class="eyebrow">Seat</p>
+        <p class="seat-name" id="seat-name">12F</p>
+        <p class="seat-score"><span id="seat-score">93</span><span class="outof"> / 100</span></p>
+        <p class="seat-why" id="seat-why">Window, ahead of the wing, with the sun on this side for most of the flight.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band sun-band" id="sun">
+    <div class="band-copy">
+      <p class="eyebrow">Sun side</p>
+      <h2>Daylight has a side.</h2>
+      <p>SeatGuru flies your route from departure to arrival and asks, each minute, which windows face the sun. A red-eye can be dark the whole way. A morning flight east often is not. The app shows it on the map and on the seats.</p>
+      <p>There is also a turbulence forecast for the route, from a weather model. It is a forecast, not a promise, and it does not see thunderstorms.</p>
+    </div>
+  </section>
+
+  <section class="band" id="share">
+    <div class="band-copy">
+      <p class="eyebrow">Pass it on</p>
+      <h2>Share the flight, not a screenshot.</h2>
+      <p>From a flight in the app, share a link. Anyone can open it and see the airline, the route, the times and the aircraft. With SeatGuru installed, the link opens on that flight’s seat map.</p>
+    </div>
+  </section>
+
+  <section class="close">
+    <h2>On iPhone. The maps work in the air.</h2>
+    <p>Seat maps are in the app, so they open without a connection. Flight times need one.</p>
+    <a class="button" href="https://apps.apple.com/app/id6824291797?ct=close">Download for iPhone</a>
+  </section>
+</main>
+<footer class="foot">
+  <p>SeatGuru: Flight Seat Maps, for iPhone. Music AI Studio Ltd.</p>
+  <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="mailto:info@musicaistudio.app">info@musicaistudio.app</a></p>
+</footer>
+
+<script src="/assets/js/site.js?v=100c00d522"></script>
+<script src="/assets/js/cabin.js?v=100c00d522"></script>
+</body>
+</html>

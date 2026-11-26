@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /flight
+Sitemap: https://flightseatapp.com/sitemap.xml
