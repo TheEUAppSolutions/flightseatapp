@@ -10,24 +10,27 @@
 <meta property="og:description" content="The real cabin of the aircraft on your flight. Every seat scored. The sun, on one side.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://flightseatapp.com/">
-<meta name="theme-color" content="#09101c">
-<link rel="stylesheet" href="/assets/css/site.css?v=100c00d522">
+<meta property="og:image" content="https://flightseatapp.com/assets/img/cabin-night.jpg">
+<meta name="theme-color" content="#090a0c">
+<link rel="stylesheet" href="/assets/css/site.css?v=dc7c08e69e">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="mark" href="/">SeatGuru</a>
   <nav aria-label="Pages">
-    <a href="/#cabin">The cabin</a>
     <a href="/#sun">Sun side</a>
+    <a href="/#air">The air</a>
+    <a href="/#cabin">The cabin</a>
     <a class="button small" href="https://apps.apple.com/app/id6824291797?ct=nav">Get the app</a>
   </nav>
 </header>
 
 <main id="main">
   <section class="hero">
+    <img src="/assets/img/cabin-night.jpg" alt="An empty cabin at night, sunlight falling across the seats on the right.">
     <div class="hero-copy">
-      <p class="eyebrow">SeatGuru · Flight Seat Maps</p>
+      <p class="eyebrow">Flight seat maps</p>
       <h1>See the seat before you book it.</h1>
       <p class="lede">The cabin of the aircraft on your flight, drawn where the rows really sit. A score for every seat, and which side the sun is on.</p>
       <div class="actions">
@@ -35,32 +38,74 @@
         <a class="textlink" href="#cabin">Try a cabin</a>
       </div>
     </div>
-    <figure class="night" aria-hidden="true">
-      <div class="night-sky"></div>
-      <div class="fuselage">
-        <div class="nose"></div>
-        <div class="windows">
-          <span></span><span></span><span></span><span></span><span></span><span></span><span class="lit"></span><span class="lit"></span><span class="lit"></span><span class="lit"></span>
-        </div>
-        <div class="wing"></div>
-      </div>
-      <figcaption class="sr">A cabin at night, with the sun on the right-hand windows.</figcaption>
-    </figure>
   </section>
 
   <section class="points" aria-label="What the app does">
     <article>
+      <p class="num">01</p>
       <h2>The aircraft you are actually on</h2>
       <p>Look up the flight. SeatGuru matches the tail, or the type the airline has filed, to that airline’s cabin — not a generic diagram of the model.</p>
     </article>
     <article>
+      <p class="num">02</p>
       <h2>A reason for every seat</h2>
       <p>Legroom, a missing window, the lavatory in front, an exit row. Where the airline publishes it, recline, power and Wi-Fi too. The score says why.</p>
     </article>
     <article>
+      <p class="num">03</p>
       <h2>The sun, on one side</h2>
       <p>For your route and your departure, the app works out which windows the sun shines through. Useful on a daytime long haul. Useless to guess.</p>
     </article>
+  </section>
+
+  <section class="stage" id="sun">
+    <div class="stage-copy">
+      <p class="eyebrow">Sun side</p>
+      <h2>Daylight has a side.</h2>
+      <p>The app flies the route from departure to arrival and asks, each minute, which windows face the sun. Play an example. It is an illustration of the idea, not your flight.</p>
+      <div class="choices" role="group" aria-label="Example flights">
+        <button type="button" data-flight="east" aria-pressed="true">Morning, flying east</button>
+        <button type="button" data-flight="west" aria-pressed="false">Afternoon, flying west</button>
+        <button type="button" data-flight="night" aria-pressed="false">A red-eye</button>
+      </div>
+    </div>
+    <div class="film" data-sun>
+      <div class="film-frame">
+        <video data-reel muted playsinline preload="auto" poster="/assets/img/window-sun.jpg" src="/assets/video/sun-east.mp4" aria-label="Sunlight moving through a cabin"></video>
+      </div>
+      <div class="film-ui">
+        <div class="transport">
+          <button type="button" class="play" data-play aria-pressed="false">Play</button>
+          <input type="range" min="0" max="1000" value="500" aria-label="Moment in the flight" data-scrub>
+          <p class="caption" data-caption aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" id="air">
+    <div class="stage-copy">
+      <p class="eyebrow">The air</p>
+      <h2>Where the bumps are.</h2>
+      <p>A forecast from a weather model, along the route. Play this example. It is not a live forecast, it does not see thunderstorms, and the app never treats it as a promise.</p>
+    </div>
+    <div class="film air" data-air>
+      <svg class="route" viewBox="0 0 640 200" role="img" aria-label="An example route, mostly smooth, with a moderate stretch in the middle.">
+        <path data-track fill="none" stroke="rgba(243,239,230,0.18)" stroke-width="2"></path>
+        <path data-paint fill="none" stroke-width="3" stroke-linecap="round"></path>
+        <circle data-plane r="5" fill="#f3efe6"></circle>
+        <text x="28" y="178" fill="#a39b90" font-size="12" letter-spacing="2">DEPART</text>
+        <text x="560" y="148" fill="#a39b90" font-size="12" letter-spacing="2">ARRIVE</text>
+      </svg>
+      <div class="film-ui">
+        <p class="verdict" data-verdict>Mostly smooth, some bumpy stretches</p>
+        <div class="transport">
+          <button type="button" class="play" data-play aria-pressed="false">Play</button>
+          <input type="range" min="0" max="1000" value="0" aria-label="Moment along the route" data-scrub>
+          <p class="caption" data-caption aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="band" id="cabin">
@@ -71,7 +116,7 @@
     </div>
     <div class="deck">
       <div class="cabin" data-cabin>
-        <p class="cabin-label"><span>Left</span><span>Aisle</span><span>Right · sun</span></p>
+        <p class="cabin-label"><span>Shade</span><span>Aisle</span><span>Sun</span></p>
         <ol class="rows">
           <li>
             <span class="rowno">12</span>
@@ -118,23 +163,15 @@
       <aside class="seat-card" aria-live="polite">
         <p class="eyebrow">Seat</p>
         <p class="seat-name" id="seat-name">12F</p>
-        <p class="seat-score"><span id="seat-score">93</span><span class="outof"> / 100</span></p>
+        <p class="seat-score"><span id="seat-score">93</span></p>
         <p class="seat-why" id="seat-why">Window, ahead of the wing, with the sun on this side for most of the flight.</p>
       </aside>
     </div>
   </section>
 
-  <section class="band sun-band" id="sun">
-    <div class="band-copy">
-      <p class="eyebrow">Sun side</p>
-      <h2>Daylight has a side.</h2>
-      <p>SeatGuru flies your route from departure to arrival and asks, each minute, which windows face the sun. A red-eye can be dark the whole way. A morning flight east often is not. The app shows it on the map and on the seats.</p>
-      <p>There is also a turbulence forecast for the route, from a weather model. It is a forecast, not a promise, and it does not see thunderstorms.</p>
-    </div>
-  </section>
-
-  <section class="band" id="share">
-    <div class="band-copy">
+  <section class="poster" id="share">
+    <img src="/assets/img/aisle.jpg" alt="An empty aisle at dusk, sun on one side of the cabin.">
+    <div class="poster-copy">
       <p class="eyebrow">Pass it on</p>
       <h2>Share the flight, not a screenshot.</h2>
       <p>From a flight in the app, share a link. Anyone can open it and see the airline, the route, the times and the aircraft. With SeatGuru installed, the link opens on that flight’s seat map.</p>
@@ -152,7 +189,8 @@
   <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="mailto:info@musicaistudio.app">info@musicaistudio.app</a></p>
 </footer>
 
-<script src="/assets/js/site.js?v=100c00d522"></script>
-<script src="/assets/js/cabin.js?v=100c00d522"></script>
+<script src="/assets/js/site.js?v=dc7c08e69e"></script>
+<script src="/assets/js/cabin.js?v=dc7c08e69e"></script>
+<script src="/assets/js/films.js?v=dc7c08e69e"></script>
 </body>
 </html>
