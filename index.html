@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://flightseatapp.com/">
 <meta property="og:image" content="https://flightseatapp.com/assets/img/cabin-night.jpg">
 <meta name="theme-color" content="#090a0c">
-<link rel="stylesheet" href="/assets/css/site.css?v=dc7c08e69e">
+<link rel="stylesheet" href="/assets/css/site.css?v=857a377d7e">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -90,12 +90,15 @@
       <p>A forecast from a weather model, along the route. Play this example. It is not a live forecast, it does not see thunderstorms, and the app never treats it as a promise.</p>
     </div>
     <div class="film air" data-air>
-      <svg class="route" viewBox="0 0 640 200" role="img" aria-label="An example route, mostly smooth, with a moderate stretch in the middle.">
-        <path data-track fill="none" stroke="rgba(243,239,230,0.18)" stroke-width="2"></path>
-        <path data-paint fill="none" stroke-width="3" stroke-linecap="round"></path>
-        <circle data-plane r="5" fill="#f3efe6"></circle>
-        <text x="28" y="178" fill="#a39b90" font-size="12" letter-spacing="2">DEPART</text>
-        <text x="560" y="148" fill="#a39b90" font-size="12" letter-spacing="2">ARRIVE</text>
+      <div class="air-strip" data-strip></div>
+      <svg class="air-route" viewBox="0 0 640 200" role="img" aria-label="An example route, mostly smooth, with a moderate stretch in the middle.">
+        <path data-track fill="none" stroke="rgba(0,0,0,0.55)" stroke-width="9" stroke-linecap="round"></path>
+        <g data-runs></g>
+        <g data-plane>
+          <path fill="#f3efe6" d="M11 0 L-3 5.2 L-1.4 1.4 L-9 2.6 L-9 -2.6 L-1.4 -1.4 L-3 -5.2 Z"/>
+        </g>
+        <text x="28" y="186" fill="#a39b90" font-size="12" letter-spacing="2">DEPART</text>
+        <text x="560" y="156" fill="#a39b90" font-size="12" letter-spacing="2">ARRIVE</text>
       </svg>
       <div class="film-ui">
         <p class="verdict" data-verdict>Mostly smooth, some bumpy stretches</p>
@@ -189,8 +192,8 @@
   <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="mailto:info@musicaistudio.app">info@musicaistudio.app</a></p>
 </footer>
 
-<script src="/assets/js/site.js?v=dc7c08e69e"></script>
-<script src="/assets/js/cabin.js?v=dc7c08e69e"></script>
-<script src="/assets/js/films.js?v=dc7c08e69e"></script>
+<script src="/assets/js/site.js?v=857a377d7e"></script>
+<script src="/assets/js/cabin.js?v=857a377d7e"></script>
+<script src="/assets/js/films.js?v=857a377d7e"></script>
 </body>
 </html>

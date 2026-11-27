@@ -115,7 +115,14 @@ p { margin: 0 0 0.85em; }
 .transport input[type="range"] { width: 100%; accent-color: var(--sun); }
 .caption { grid-column: 2; margin: 0; color: var(--ink); min-height: 1.4em; }
 .verdict { font-family: var(--serif); font-size: 1.8rem; margin: 0 0 0.6em; }
-.route { width: 100%; height: auto; display: block; }
+.air-route { width: 100%; height: auto; display: block; overflow: visible; }
+.air-route [data-plane] { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.65)); }
+.air-strip { position: relative; height: 36px; margin: 4px 6px 2px; }
+.air-strip span { position: absolute; bottom: 0; border-radius: 2px; }
+.air-strip .air-head {
+  top: -4px; bottom: auto; width: 3px; height: 44px;
+  background: var(--ink); transform: translateX(-1.5px);
+}
 .air .film-ui { margin-top: 8px; }
 
 .band { padding: 96px 0 20px; }
