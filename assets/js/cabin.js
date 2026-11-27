@@ -17,6 +17,11 @@
   }
   seats.forEach(function (seat) {
     seat.addEventListener("click", function () { select(seat); });
+    seat.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      select(seat);
+    });
   });
   select(root.querySelector(".seat.is-on") || seats[0]);
 })();

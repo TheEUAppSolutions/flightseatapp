@@ -160,25 +160,21 @@ p { margin: 0 0 0.85em; }
 
 .band { padding: 96px 0 20px; }
 .deck { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 48px; align-items: start; }
-.cabin { border-top: 1px solid var(--line); padding-top: 22px; }
-.cabin-label {
-  display: grid; grid-template-columns: 1fr 1fr 1fr; color: var(--soft);
-  font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 16px 2rem;
+.plane { width: min(480px, 100%); }
+.plane svg { width: 100%; height: auto; display: block; }
+.plane .seat { cursor: pointer; }
+.plane .seat text {
+  font-family: var(--sans); font-size: 11px; font-weight: 600; fill: #f4f1ea;
+  text-anchor: middle; pointer-events: none;
 }
-.cabin-label span:nth-child(2) { text-align: center; }
-.cabin-label span:nth-child(3) { text-align: right; color: var(--sun); }
-.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.rows li { display: grid; grid-template-columns: 1.6rem repeat(3, 1fr) 1.2rem repeat(3, 1fr); gap: 8px; align-items: center; }
-.rowno { color: var(--soft); font-size: 0.72rem; letter-spacing: 0.06em; }
-.seat {
-  appearance: none; border: 0; border-radius: 2px; min-height: 48px;
-  font: inherit; font-size: 0.72rem; letter-spacing: 0.08em; color: var(--ink);
-  background: #1a1e24; cursor: pointer;
-}
-.seat.good { background: #1c2a24; }
-.seat.mid { background: #2a261c; }
-.seat.poor { background: #2c1c1a; }
-.seat.is-on { outline: 1px solid var(--sun); outline-offset: 2px; }
+.plane .meta { font-family: var(--sans); font-size: 11px; fill: #a39b90; letter-spacing: 1px; }
+.plane .pick { fill: none; stroke: transparent; stroke-width: 1.6; pointer-events: none; }
+.plane .seat.is-on .pick,
+.plane .seat:focus-visible .pick { stroke: oklch(0.80 0.16 70); }
+.plane .seat.good .dot { fill: oklch(0.75 0.17 145); }
+.plane .seat.mid .dot { fill: oklch(0.84 0.15 85); }
+.plane .seat.poor .dot { fill: oklch(0.68 0.19 25); }
+.plane .seat:focus { outline: none; }
 .seat-card { border-top: 1px solid var(--line); padding-top: 18px; position: sticky; top: 24px; }
 .seat-name { font-family: var(--serif); font-size: 4.5rem; margin: 0; letter-spacing: -0.04em; font-weight: 500; }
 .seat-score { font-family: var(--serif); font-size: 2.4rem; margin: 0.1em 0 0.5em; color: var(--sun); }
@@ -232,7 +228,6 @@ p { margin: 0 0 0.85em; }
   .poster { min-height: 78vh; }
   .poster-copy { padding: 28px 20px; }
   .seat-card { position: static; }
-  .rows li { gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
