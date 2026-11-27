@@ -60,12 +60,17 @@
       if (t <= 0.08 || t >= 0.92) return "The sun is down.";
       return flight === "west" ? "In the left-hand windows." : "In the right-hand windows.";
     }
+    function fraction() {
+      return Number(sunScrub.value) / 1000;
+    }
     function showSun(t) {
       sunCaption.textContent = line(t);
     }
     function place(t) {
-      if (video.duration) video.currentTime = Math.min(0.999, Math.max(0, t)) * video.duration;
       showSun(t);
+      if (!video.duration || !isFinite(video.duration)) return;
+      var target = Math.min(Math.max(0, t) * video.duration, Math.max(0, video.duration - 0.2));
+      if (Math.abs(video.currentTime - target) > 0.05) video.currentTime = target;
     }
     video.addEventListener("timeupdate", function () {
       if (!video.duration || video.seeking || video.paused) return;
@@ -74,16 +79,18 @@
       showSun(t);
     });
     video.addEventListener("seeked", function () {
-      if (!video.duration) return;
+      if (!video.duration || !video.paused) return;
       showSun(video.currentTime / video.duration);
     });
     video.addEventListener("ended", function () {
       sunPlay.textContent = "Play";
       sunPlay.setAttribute("aria-pressed", "false");
     });
-    video.addEventListener("loadedmetadata", function () {
-      place(Number(sunScrub.value) / 1000);
-    });
+    function parked() {
+      place(fraction());
+    }
+    if (video.readyState >= 1) parked();
+    video.addEventListener("loadedmetadata", parked);
     sunPlay.addEventListener("click", function () {
       if (!video.paused && !video.ended) {
         video.pause();
@@ -91,12 +98,19 @@
         sunPlay.setAttribute("aria-pressed", "false");
         return;
       }
-      if (video.ended || (video.duration && video.currentTime / video.duration > 0.98)) {
-        video.currentTime = 0;
+      var t = fraction();
+      if (video.ended || t > 0.98) {
+        sunScrub.value = "0";
+        t = 0;
       }
-      video.play();
-      sunPlay.textContent = "Pause";
-      sunPlay.setAttribute("aria-pressed", "true");
+      place(t);
+      function start() {
+        video.play();
+        sunPlay.textContent = "Pause";
+        sunPlay.setAttribute("aria-pressed", "true");
+      }
+      if (video.seeking) video.addEventListener("seeked", start, { once: true });
+      else start();
     });
     sunScrub.addEventListener("input", function () {
       video.pause();
