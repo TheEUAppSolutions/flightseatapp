@@ -61,13 +61,18 @@
       </div>
     </div>
     <div class="film" data-sun>
-      <div class="film-frame">
-        <video data-reel muted playsinline preload="auto" poster="/assets/img/window-sun.jpg" src="/assets/video/sun-east.mp4" aria-label="Sunlight moving through a cabin"></video>
+      <div class="film-frame" data-stage>
+        <img src="/assets/img/window-sun.jpg" alt="">
+        <div class="sun-shade"></div>
+        <div class="sun-glow"></div>
       </div>
       <div class="film-ui">
         <div class="transport">
           <button type="button" class="play" data-play aria-pressed="false">Play</button>
-          <input type="range" min="0" max="1000" value="500" aria-label="Moment in the flight" data-scrub>
+          <div class="scrub" data-scrub role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="500" aria-label="Moment in the flight" aria-orientation="horizontal">
+            <span class="scrub-fill"></span>
+            <span class="scrub-thumb"></span>
+          </div>
           <p class="caption" data-caption aria-live="polite"></p>
         </div>
       </div>
@@ -81,7 +86,7 @@
       <p>A forecast from a weather model, along the route. Play this example. It is not a live forecast, it does not see thunderstorms, and the app never treats it as a promise.</p>
     </div>
     <div class="film air" data-air>
-      <div class="air-strip" data-strip></div>
+      <div class="air-strip" data-strip data-scrub role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" aria-label="Moment along the route" aria-orientation="horizontal"></div>
       <svg class="air-route" viewBox="0 0 640 200" role="img" aria-label="An example route, mostly smooth, with a moderate stretch in the middle.">
         <path data-track fill="none" stroke="rgba(0,0,0,0.55)" stroke-width="9" stroke-linecap="round"></path>
         <g data-runs></g>
@@ -95,7 +100,6 @@
         <p class="verdict" data-verdict>Mostly smooth, some bumpy stretches</p>
         <div class="transport">
           <button type="button" class="play" data-play aria-pressed="false">Play</button>
-          <input type="range" min="0" max="1000" value="0" aria-label="Moment along the route" data-scrub>
           <p class="caption" data-caption aria-live="polite"></p>
         </div>
       </div>

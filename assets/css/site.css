@@ -99,8 +99,34 @@ p { margin: 0 0 0.85em; }
   align-items: center;
 }
 .stage-copy p { color: var(--soft); }
-.film-frame { position: relative; overflow: hidden; background: #090a0c; }
-.film-frame video { width: 100%; height: 520px; object-fit: cover; display: block; }
+.film-frame { position: relative; overflow: hidden; background: #090a0c; --glow: 0.8; --x: 82%; }
+.film-frame img { width: 100%; height: 520px; object-fit: cover; display: block; }
+.sun-shade, .sun-glow { position: absolute; inset: 0; pointer-events: none; }
+.sun-shade { background: #050607; opacity: calc(0.78 * (1 - var(--glow))); }
+.sun-glow {
+  background: radial-gradient(ellipse at var(--x) 52%, rgba(236, 168, 78, 0.95), transparent 60%);
+  opacity: var(--glow);
+  mix-blend-mode: soft-light;
+}
+.scrub {
+  --t: 0.5;
+  position: relative; height: 28px; cursor: pointer; touch-action: none;
+}
+.scrub::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px;
+  background: rgba(243, 239, 230, 0.22); transform: translateY(-50%);
+}
+.scrub-fill {
+  position: absolute; left: 0; top: 50%; height: 2px; width: calc(var(--t) * 100%);
+  background: var(--sun); transform: translateY(-50%);
+}
+.scrub-thumb {
+  position: absolute; top: 50%; left: calc(var(--t) * 100%);
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--ink); box-shadow: 0 0 0 2px var(--sun);
+  transform: translate(-50%, -50%);
+}
+.scrub:focus-visible { outline: 1px solid var(--sun); outline-offset: 4px; }
 .stage-copy .choices { flex-direction: column; align-items: flex-start; margin-top: 28px; }
 .film-ui { margin-top: 18px; }
 .choices { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
@@ -117,12 +143,19 @@ p { margin: 0 0 0.85em; }
 .verdict { font-family: var(--serif); font-size: 1.8rem; margin: 0 0 0.6em; }
 .air-route { width: 100%; height: auto; display: block; overflow: visible; }
 .air-route [data-plane] { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.65)); }
-.air-strip { position: relative; height: 36px; margin: 4px 6px 2px; }
+.air-strip {
+  --t: 0;
+  position: relative; height: 44px; margin: 4px 6px 2px;
+  cursor: pointer; touch-action: none;
+}
 .air-strip span { position: absolute; bottom: 0; border-radius: 2px; }
 .air-strip .air-head {
-  top: -4px; bottom: auto; width: 3px; height: 44px;
+  top: -4px; bottom: auto; width: 3px; height: 48px; left: calc(var(--t) * 100%);
   background: var(--ink); transform: translateX(-1.5px);
 }
+.air-strip:focus-visible { outline: 1px solid var(--sun); outline-offset: 4px; }
+.air .transport { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+.air .caption { grid-column: auto; }
 .air .film-ui { margin-top: 8px; }
 
 .band { padding: 96px 0 20px; }
@@ -189,7 +222,7 @@ p { margin: 0 0 0.85em; }
   .hero-copy { width: min(1180px, calc(100% - 32px)); }
   .points, .split, .deck, .flight-main, .stage { grid-template-columns: 1fr; }
   .stage { width: min(1180px, calc(100% - 32px)); }
-  .film-frame video { height: 46vh; }
+  .film-frame img { height: 46vh; }
   .top nav a:not(.button) { display: none; }
 }
 @media (max-width: 980px) {
