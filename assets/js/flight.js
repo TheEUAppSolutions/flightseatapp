@@ -1,7 +1,7 @@
 /* A shared flight: /flight/?f=BA117&d=2026-11-27&o=LHR (a link from SeatGuru goes through
    share.flightseatapp.com, whose tags give it a preview, and lands here). Fills the boarding pass
-   from the flight server's GET /v1/share/{number}/{date}, links Open in SeatGuru to
-   seatguru://flight?…, flies the route on the globe with the day and night as they are now (the
+   from the flight server's GET /v1/share/{number}/{date}, links Open in SeatGuru to the
+   share host's universal link (the App Store without the app), flies the route on the globe with the day and night as they are now (the
    flight's short film: the plane takes off, crosses, and settles where it is), and draws the
    cabin the app expects, its seats in the app's colours. "Watch the film" opens the server's MP4
    of the same flight (its og:video). */
@@ -76,7 +76,11 @@
   $("flight-when").textContent = when.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
   if (originCode) $("origin-code").textContent = originCode;
   document.title = label + " · SeatGuru";
-  var app = "seatguru://flight?f=" + encodeURIComponent(flightCode) + "&d=" + encodeURIComponent(day) + (originCode ? "&o=" + originCode : "");
+  // A universal link on the share host, not seatguru://: tapped from this domain it opens SeatGuru
+  // where it's installed, and where it isn't the share host sends the person to the App Store
+  // (open=app). A seatguru:// link without the app only gets Safari's "address is invalid".
+  var app = "https://share.flightseatapp.com/flight/?f=" + encodeURIComponent(flightCode) + "&d=" + encodeURIComponent(day) +
+    (originCode ? "&o=" + encodeURIComponent(originCode) : "") + "&open=app";
   ["open-app", "open-app-cabin"].forEach(function (id) { if ($(id)) $(id).setAttribute("href", app); });
   ["destination-code", "origin-time", "destination-time", "flight-aircraft", "flight-tail"].forEach(function (id) {
     if (id === "destination-code" || !$(id).textContent || $(id).textContent === "—") $(id).classList.add("skeleton");
