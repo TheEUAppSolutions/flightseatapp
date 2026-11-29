@@ -3,7 +3,8 @@
    from the flight server's GET /v1/share/{number}/{date}, links Open in SeatGuru to
    seatguru://flight?…, flies the route on the globe with the day and night as they are now (the
    flight's short film: the plane takes off, crosses, and settles where it is), and draws the
-   cabin the app expects, its seats in the app's colours. */
+   cabin the app expects, its seats in the app's colours. "Watch the film" opens the server's MP4
+   of the same flight (its og:video). */
 (function () {
   var params = new URLSearchParams(location.search);
   var flightCode = (params.get("f") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -135,6 +136,9 @@
       status.textContent = "This flight number has more than one leg that day. The app opens the one in the link.";
     }
     if (card.cabin) cabin(card.cabin);
+    // The flight's film (the link preview's og:video), made and kept by the flight server.
+    $("film").href = url.replace(/(\?|$)/, "/film.mp4$1");
+    $("film").hidden = false;
     airports.then(function (table) {
       var a = from.latitude != null ? [from.latitude, from.longitude] : table[from.code];
       var b = to.latitude != null ? [to.latitude, to.longitude] : table[to.code];

@@ -390,7 +390,8 @@ p { margin: 0 0 0.85em; }
   .flight-hero .globe { position: relative; height: 300px; inset: auto; }
   .flight-in { grid-template-columns: 1fr; padding: 0 0 28px; margin-top: -60px; width: calc(100% - 32px); }
 }
-.replay { pointer-events: auto; margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 8px 14px 8px 10px; font: 650 0.9rem var(--round); color: #fff; background: oklch(1 0 0 / 0.12); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer; }
+.replays { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.replay { pointer-events: auto; display: inline-flex; text-decoration: none; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 8px 14px 8px 10px; font: 650 0.9rem var(--round); color: #fff; background: oklch(1 0 0 / 0.12); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer; }
 .replay svg { width: 18px; height: 18px; fill: oklch(0.86 0.15 78); }
 .replay:hover { background: oklch(1 0 0 / 0.2); }
 
