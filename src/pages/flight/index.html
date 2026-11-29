@@ -39,7 +39,8 @@
             <p><small>Arrives</small><span id="destination-time">—</span></p>
           </div>
           <div class="pass-facts" style="margin-top:14px">
-            <p style="grid-column: span 3"><small>Aircraft</small><span id="flight-aircraft">—</span></p>
+            <p style="grid-column: span 2"><small>Aircraft</small><span id="flight-aircraft">—</span></p>
+            <p><small>Tail</small><span id="flight-tail">—</span></p>
           </div>
           <p class="pass-sun" id="flight-sun" hidden><svg viewBox="0 0 24 24"><use href="#i-sun"/></svg><span></span></p>
         </article>
@@ -48,8 +49,24 @@
           <a class="button on-dark" id="open-app" href="seatguru://flight">Open in SeatGuru</a>
           <a class="button glass" href="{{appstore:flight}}">Get the app</a>
         </div>
+        <button class="replay" id="replay" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Fly it again</button>
       </div>
     </div>
+  </section>
+
+  <section class="section flight-cabin" id="cabin" aria-labelledby="cabin-title" hidden>
+    <div class="section-head">
+      <p class="eyebrow" id="cabin-eyebrow">The cabin</p>
+      <h2 id="cabin-title">The cabin</h2>
+      <p class="lede" id="cabin-line"></p>
+    </div>
+    <figure class="cabin-strip">
+      <div class="cabin-scroll" tabindex="0" aria-label="The seat map: scroll it sideways"><svg class="cabin-map" id="cabin-map" role="img" aria-labelledby="cabin-title"></svg></div>
+      <figcaption class="legend" id="cabin-legend"></figcaption>
+    </figure>
+    <div class="cabin-classes" id="cabin-classes"></div>
+    <p class="cabin-note" id="cabin-note"></p>
+    <div class="actions"><a class="button" id="open-app-cabin" href="seatguru://flight">Every seat’s verdict in SeatGuru</a><a class="button ghost" href="{{appstore:flight-cabin}}">Get the app</a></div>
   </section>
 
   <section class="section" aria-labelledby="inapp-title">

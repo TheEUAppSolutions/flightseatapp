@@ -390,6 +390,28 @@ p { margin: 0 0 0.85em; }
   .flight-hero .globe { position: relative; height: 300px; inset: auto; }
   .flight-in { grid-template-columns: 1fr; padding: 0 0 28px; margin-top: -60px; width: calc(100% - 32px); }
 }
+.replay { pointer-events: auto; margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 8px 14px 8px 10px; font: 650 0.9rem var(--round); color: #fff; background: oklch(1 0 0 / 0.12); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer; }
+.replay svg { width: 18px; height: 18px; fill: oklch(0.86 0.15 78); }
+.replay:hover { background: oklch(1 0 0 / 0.2); }
+
+/* The shared flight's cabin: the app's seats, front to back, coloured by its verdict */
+.flight-cabin .section-head { margin-bottom: 24px; }
+.cabin-strip { margin: 0; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 18px 14px; }
+.cabin-scroll { overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 6px; }
+.cabin-map { display: block; width: 100%; height: auto; }
+.cabin-map .hull { fill: color-mix(in oklch, var(--ink) 5%, transparent); stroke: color-mix(in oklch, var(--ink) 28%, transparent); stroke-width: 3; }
+.cabin-map .room { fill: color-mix(in oklch, var(--ink) 12%, transparent); }
+.cabin-map .seat { transition: opacity 0.5s ease, transform 0.5s cubic-bezier(.2,.8,.2,1); transform-box: fill-box; transform-origin: center; }
+.cabin-map .seat.good { fill: var(--good); } .cabin-map .seat.standard { fill: var(--standard); }
+.cabin-map .seat.caution { fill: var(--caution); } .cabin-map .seat.avoid { fill: var(--avoid); }
+.js .cabin-map.is-waiting .seat { opacity: 0; transform: scale(0.4); }
+.cabin-strip .legend { font-size: 0.85rem; margin-top: 10px; gap: 16px; }
+.cabin-strip .legend span::before { width: 9px; height: 9px; }
+.cabin-classes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.cabin-classes span { border-radius: 999px; padding: 6px 12px; font: 650 0.88rem var(--round); background: var(--raised); color: var(--ink); }
+.cabin-classes b { color: var(--accent); margin-right: 6px; }
+.cabin-note { color: var(--ink-2); font-size: 0.92rem; margin: 14px 0 0; max-width: 46rem; }
+.flight-cabin .actions { margin-top: 22px; }
 .skeleton { display: inline-block; min-width: 4ch; border-radius: 6px; background: oklch(1 0 0 / 0.16); color: transparent !important; animation: pulse 1.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: 0.55; } }
 
@@ -413,4 +435,5 @@ p { margin: 0 0 0.85em; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .globe-gl, .map-canvas .pick { transition: none; }
   .skeleton { animation: none; }
+  .cabin-map .seat { transition: none; }
 }

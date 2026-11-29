@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14181f" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
-<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
-<link rel="stylesheet" href="/assets/css/site.css?v=0205897e06">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=36c6b0563c">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png?v=36c6b0563c">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png?v=36c6b0563c">
+<link rel="stylesheet" href="/assets/css/site.css?v=36c6b0563c">
 <script>document.documentElement.classList.add("js");</script>
 
 <meta name="apple-itunes-app" content="app-id=6824291797">
@@ -66,7 +68,8 @@
             <p><small>Arrives</small><span id="destination-time">—</span></p>
           </div>
           <div class="pass-facts" style="margin-top:14px">
-            <p style="grid-column: span 3"><small>Aircraft</small><span id="flight-aircraft">—</span></p>
+            <p style="grid-column: span 2"><small>Aircraft</small><span id="flight-aircraft">—</span></p>
+            <p><small>Tail</small><span id="flight-tail">—</span></p>
           </div>
           <p class="pass-sun" id="flight-sun" hidden><svg viewBox="0 0 24 24"><use href="#i-sun"/></svg><span></span></p>
         </article>
@@ -75,8 +78,24 @@
           <a class="button on-dark" id="open-app" href="seatguru://flight">Open in SeatGuru</a>
           <a class="button glass" href="https://apps.apple.com/app/id6824291797?ct=flight">Get the app</a>
         </div>
+        <button class="replay" id="replay" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Fly it again</button>
       </div>
     </div>
+  </section>
+
+  <section class="section flight-cabin" id="cabin" aria-labelledby="cabin-title" hidden>
+    <div class="section-head">
+      <p class="eyebrow" id="cabin-eyebrow">The cabin</p>
+      <h2 id="cabin-title">The cabin</h2>
+      <p class="lede" id="cabin-line"></p>
+    </div>
+    <figure class="cabin-strip">
+      <div class="cabin-scroll" tabindex="0" aria-label="The seat map: scroll it sideways"><svg class="cabin-map" id="cabin-map" role="img" aria-labelledby="cabin-title"></svg></div>
+      <figcaption class="legend" id="cabin-legend"></figcaption>
+    </figure>
+    <div class="cabin-classes" id="cabin-classes"></div>
+    <p class="cabin-note" id="cabin-note"></p>
+    <div class="actions"><a class="button" id="open-app-cabin" href="seatguru://flight">Every seat’s verdict in SeatGuru</a><a class="button ghost" href="https://apps.apple.com/app/id6824291797?ct=flight-cabin">Get the app</a></div>
   </section>
 
   <section class="section" aria-labelledby="inapp-title">
@@ -103,8 +122,8 @@
   <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="mailto:info@musicaistudio.app">info@musicaistudio.app</a></p>
 </footer>
 
-<script src="/assets/js/site.js?v=0205897e06"></script>
-<script src="/assets/js/globe.js?v=0205897e06"></script>
-<script src="/assets/js/flight.js?v=0205897e06"></script>
+<script src="/assets/js/site.js?v=36c6b0563c"></script>
+<script src="/assets/js/globe.js?v=36c6b0563c"></script>
+<script src="/assets/js/flight.js?v=36c6b0563c"></script>
 </body>
 </html>

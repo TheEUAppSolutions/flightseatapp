@@ -65,5 +65,16 @@ The domain is on Squarespace. Point it here and delete the parking addresses
 
 Leave any mail records alone. After Pages has a certificate, enforce HTTPS.
 
-`GET /v1/share/{number}/{date}` on the flight server fills the route on `/flight/`.
-That route has to be deployed before a shared link can show times.
+## Shared flights
+
+The app shares `https://share.flightseatapp.com/flight/?f=…&d=…&o=…`. That host is the flight server
+(a Cloud Run domain mapping, see `server/README.md`, "Shared links"): it answers link-preview crawlers
+with the flight's own `og:` tags and picture, and sends people on here, to `/flight/` with the same query.
+This site can't do it itself: GitHub Pages serves one `flight/index.html` whatever the query, and crawlers
+don't run its script.
+
+`/flight/` then draws the flight from `GET /v1/share/{number}/{date}`: the boarding pass (times, aircraft,
+tail, sun side), the route flown once on the globe ("Fly it again" replays it), and the cabin version with
+its seats in the app's colours, from the seat rectangles the card carries. The seats' reasons stay in the app.
+The server's new fields need its deploy before the page shows the tail and the cabin; until then the page
+shows what the old card has.
