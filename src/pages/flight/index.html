@@ -1,8 +1,7 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{{head}}
 <meta name="apple-itunes-app" content="app-id=6824291797">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://flightseatapp.com/flight/">
@@ -12,46 +11,69 @@
 <meta property="og:title" content="A flight on SeatGuru">
 <meta property="og:description" content="The route, the times and the aircraft. Open the seat map in SeatGuru.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#09101c">
-<link rel="stylesheet" href="/assets/css/site.css?v={{version}}">
+<meta property="og:image" content="https://flightseatapp.com/assets/img/cabin-night.jpg">
 </head>
 <body>
+{{icons}}
 <a class="skip" href="#main">Skip to content</a>
 {{header}}
-<main id="main" class="flight-main">
-  <article class="pass" id="pass">
-    <p class="eyebrow">SeatGuru · a shared flight</p>
-    <h1 id="flight-number">A shared flight</h1>
-    <p class="when" id="flight-when"></p>
-    <div class="route" id="flight-route" hidden>
+<main id="main">
+  <section class="space flight-hero" aria-labelledby="flight-number">
+    <div class="globe" data-flight-globe></div>
+    <div class="flight-in">
       <div>
-        <p class="city" id="origin-city"></p>
-        <p class="code" id="origin-code"></p>
-        <p class="clock" id="origin-time"></p>
-      </div>
-      <p class="arrow" aria-hidden="true">→</p>
-      <div>
-        <p class="city" id="destination-city"></p>
-        <p class="code" id="destination-code"></p>
-        <p class="clock" id="destination-time"></p>
+        <article class="pass" id="pass">
+          <div class="pass-top">
+            <span class="airline"><i id="airline-code" aria-hidden="true">✈︎</i><span id="airline-name">A shared flight</span></span>
+            <h1 class="number" id="flight-number">SeatGuru</h1>
+          </div>
+          <div class="pass-route" id="flight-route">
+            <div><p class="code" id="origin-code">———</p><p class="city" id="origin-city">&nbsp;</p></div>
+            <div class="pass-line"><svg viewBox="0 0 22 22"><use href="#i-plane"/></svg></div>
+            <div><p class="code" id="destination-code">———</p><p class="city" id="destination-city">&nbsp;</p></div>
+          </div>
+          <div class="pass-cut"></div>
+          <div class="pass-facts">
+            <p><small>Date</small><span id="flight-when">—</span></p>
+            <p><small>Departs</small><span id="origin-time">—</span></p>
+            <p><small>Arrives</small><span id="destination-time">—</span></p>
+          </div>
+          <div class="pass-facts" style="margin-top:14px">
+            <p style="grid-column: span 3"><small>Aircraft</small><span id="flight-aircraft">—</span></p>
+          </div>
+          <p class="pass-sun" id="flight-sun" hidden><svg viewBox="0 0 24 24"><use href="#i-sun"/></svg><span></span></p>
+        </article>
+        <p class="flight-status" id="flight-status" aria-live="polite">Looking up this flight…</p>
+        <div class="actions">
+          <a class="button on-dark" id="open-app" href="seatguru://flight">Open in SeatGuru</a>
+          <a class="button glass" href="{{appstore:flight}}">Get the app</a>
+        </div>
       </div>
     </div>
-    <p class="facts" id="flight-facts"></p>
-    <p class="sunline" id="flight-sun"></p>
-    <p class="status" id="flight-status">Looking up this flight…</p>
-    <div class="actions">
-      <a class="button" id="open-app" href="seatguru://flight">Open in SeatGuru</a>
-      <a class="button ghost" href="{{appstore:flight}}">Get SeatGuru on the App Store</a>
+  </section>
+
+  <section class="section" aria-labelledby="inapp-title">
+    <div class="split">
+      <div>
+        <p class="eyebrow">In the app</p>
+        <h2 id="inapp-title">The seat map is in SeatGuru.</h2>
+        <p class="lede">This page shows the flight. The app draws the cabin of the aircraft on it, scores every seat, and works out which side the sun is on and where the bumps are. The maps open offline, including in the air.</p>
+        <div class="actions"><a class="button" href="{{appstore:flight-inapp}}"><img class="icon" src="/assets/img/icon-96.webp" width="26" height="26" alt="">Download for iPhone</a><a class="textlink" href="/">About SeatGuru</a></div>
+      </div>
+      <div class="devices pair">
+        <figure class="device">
+          <div class="frame"><img src="/assets/img/app/nose.webp" width="660" height="1434" loading="lazy" alt="A seat map in SeatGuru, drawn from the nose: the doors, the galleys and the first rows of business suites."></div>
+        </figure>
+        <figure class="device">
+          <div class="frame"><img src="/assets/img/app/flight.webp" width="660" height="1434" loading="lazy" alt="A flight in SeatGuru: the route, the aircraft, and the sun on the left."></div>
+        </figure>
+      </div>
     </div>
-  </article>
-  <section class="flight-aside">
-    <h2>The seat map is in the app.</h2>
-    <p>This page shows the flight. SeatGuru draws the cabin of the aircraft on it, scores every seat, and works out which side the sun is on. It is an iPhone app. The maps open offline, including in the air.</p>
-    <p><a class="textlink" href="/">About SeatGuru</a></p>
   </section>
 </main>
 {{footer}}
 <script src="/assets/js/site.js?v={{version}}"></script>
+<script src="/assets/js/globe.js?v={{version}}"></script>
 <script src="/assets/js/flight.js?v={{version}}"></script>
 </body>
 </html>

@@ -22,9 +22,8 @@ def version() -> str:
 
 
 def render(text: str, stamp: str) -> str:
-    for name in ("header", "footer"):
-        partial = (SRC / "partials" / f"{name}.html").read_text()
-        text = text.replace("{{" + name + "}}", partial)
+    for partial in sorted((SRC / "partials").glob("*.html")):
+        text = text.replace("{{" + partial.stem + "}}", partial.read_text())
     text = text.replace("{{version}}", stamp).replace("{{api}}", API)
     text = re.sub(r"\{\{appstore:([a-z0-9-]+)\}\}", lambda match: f"{APPSTORE}?ct={match.group(1)}", text)
     leftover = re.findall(r"\{\{[^}]+\}\}", text)

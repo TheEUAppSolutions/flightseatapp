@@ -1,179 +1,245 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14181f" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="stylesheet" href="/assets/css/site.css?v=0205897e06">
+<script>document.documentElement.classList.add("js");</script>
+
 <title>SeatGuru — see the seat before you book it</title>
-<meta name="description" content="SeatGuru draws the real cabin of the aircraft on your flight. Every seat scored, the sun on one side, on iPhone.">
+<meta name="description" content="SeatGuru draws the real cabin of the aircraft on your flight. Every seat scored, the sun on one side, the bumps on the route. For iPhone.">
 <link rel="canonical" href="https://flightseatapp.com/">
 <meta property="og:title" content="SeatGuru — see the seat before you book it">
 <meta property="og:description" content="The real cabin of the aircraft on your flight. Every seat scored. The sun, on one side.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://flightseatapp.com/">
 <meta property="og:image" content="https://flightseatapp.com/assets/img/cabin-night.jpg">
-<meta name="theme-color" content="#090a0c">
-<link rel="stylesheet" href="/assets/css/site.css?v=3c4b9fdebc">
+<meta name="apple-itunes-app" content="app-id=6824291797">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plane" viewBox="-11 -11 22 22"><path d="M10.5 0C10.5-1.1 9.6-1.55 8.6-1.55H3.3L-2.3-9.7H-4.6L-1.5-1.55H-6.3L-8.3-4.3H-10L-8.7 0L-10 4.3H-8.3L-6.3 1.55H-1.5L-4.6 9.7H-2.3L3.3 1.55H8.6C9.6 1.55 10.5 1.1 10.5 0Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M5.1 18.9l1.7-1.7M17.2 6.8l1.7-1.7"/></g></symbol>
+  <symbol id="i-seat" viewBox="0 0 24 24"><path fill="currentColor" d="M7.5 3h6a2.5 2.5 0 0 1 2.5 2.5V12H7.5A2.5 2.5 0 0 1 5 9.5v-4A2.5 2.5 0 0 1 7.5 3Zm-3 10.5h12.2a2.3 2.3 0 0 1 2.3 2.3V18H6.8a2.3 2.3 0 0 1-2.3-2.3v-2.2ZM7 19.2h2.2V22H7zm8.3 0h2.2V22h-2.2z"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 8.5h11a3 3 0 1 0-3-3M3 12.5h16a3 3 0 1 1-3 3M3 16.5h8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 12 12"><path d="M2 1.2v9.6c0 .6.6.9 1.1.6l7.6-4.8a.7.7 0 0 0 0-1.2L3.1.6C2.6.3 2 .6 2 1.2Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 12 12"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></symbol>
+</svg>
+
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="mark" href="/">SeatGuru</a>
-  <nav aria-label="Pages">
-    <a href="/#sun">Sun side</a>
-    <a href="/#air">The air</a>
-    <a href="/#cabin">The cabin</a>
-    <a class="button small" href="https://apps.apple.com/app/id6824291797?ct=nav">Get the app</a>
-  </nav>
+  <div class="top-in">
+    <a class="mark" href="/"><img src="/assets/img/icon-96.webp" width="30" height="30" alt="">SeatGuru</a>
+    <nav aria-label="Pages">
+      <a href="/#cabin">Seat maps</a>
+      <a href="/#sun">Sun side</a>
+      <a href="/#air">Turbulence</a>
+      <a class="button small" href="https://apps.apple.com/app/id6824291797?ct=nav">Get the app</a>
+    </nav>
+  </div>
 </header>
 
 <main id="main">
-  <section class="hero">
-    <img src="/assets/img/cabin-night.jpg" alt="An empty cabin at night, sunlight falling across the seats on the right.">
-    <div class="hero-copy">
-      <p class="eyebrow">Flight seat maps</p>
-      <h1>See the seat before you book it.</h1>
-      <p class="lede">The cabin of the aircraft on your flight, drawn where the rows really sit. A score for every seat, and which side the sun is on.</p>
-      <div class="actions">
-        <a class="button" href="https://apps.apple.com/app/id6824291797?ct=hero">Download for iPhone</a>
-        <a class="textlink" href="#cabin">Try a cabin</a>
+  <section class="space hero" aria-labelledby="hero-title">
+    <div class="globe hero-globe" data-hero-globe></div>
+    <div class="chip-flight" data-hero-chip>
+      <span class="badge"><svg viewBox="0 0 22 22"><use href="#i-plane"/></svg></span>
+      <span><b>BA 117 · London → New York</b><small><span class="sun-dot"></span>Airbus A350-1000 · sun on the left</small></span>
+    </div>
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow">Flight seat maps for iPhone</p>
+        <h1 id="hero-title">See the seat <span class="sun">before you book it.</span></h1>
+        <p class="lede">The real cabin of the aircraft on your flight, drawn to scale. A reason for every seat, the side the sun is on, and where the bumps are.</p>
+        <div class="actions">
+          <a class="button on-dark" href="https://apps.apple.com/app/id6824291797?ct=hero"><img class="icon" src="/assets/img/icon-96.webp" width="26" height="26" alt="">Download for iPhone</a>
+          <a class="textlink" href="#cabin">Try a real cabin</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="points" aria-label="What the app does">
-    <article>
-      <p class="num">01</p>
-      <h2>The aircraft you are actually on</h2>
-      <p>Look up the flight. SeatGuru matches the tail, or the type the airline has filed, to that airline’s cabin — not a generic diagram of the model.</p>
-    </article>
-    <article>
-      <p class="num">02</p>
-      <h2>A reason for every seat</h2>
-      <p>Legroom, a missing window, the lavatory in front, an exit row. Where the airline publishes it, recline, power and Wi-Fi too. The score says why.</p>
-    </article>
-    <article>
-      <p class="num">03</p>
-      <h2>The sun, on one side</h2>
-      <p>For your route and your departure, the app works out which windows the sun shines through. Useful on a daytime long haul. Useless to guess.</p>
-    </article>
+  <section class="section" aria-label="What the app does">
+    <div class="points">
+      <article class="point reveal">
+        <div class="glyph"><svg viewBox="0 0 22 22" fill="currentColor"><use href="#i-plane"/></svg></div>
+        <h3>The aircraft you’re actually on</h3>
+        <p>Look up the flight. SeatGuru matches the tail, or the type the airline has filed, to that airline’s own cabin — not a generic diagram of the model.</p>
+      </article>
+      <article class="point reveal">
+        <div class="glyph seat"><svg viewBox="0 0 24 24"><use href="#i-seat"/></svg></div>
+        <h3>A reason for every seat</h3>
+        <p>Legroom, a missing window, the toilets beside you, an exit row. The score says why, in a sentence, before you pay for the seat.</p>
+      </article>
+      <article class="point reveal">
+        <div class="glyph sun"><svg viewBox="0 0 24 24"><use href="#i-sun"/></svg></div>
+        <h3>The sun, on one side</h3>
+        <p>For your route and your departure, the app works out which windows the sun shines through, and for how long.</p>
+      </article>
+    </div>
   </section>
 
-  <section class="stage" id="sun">
-    <div class="stage-copy">
-      <p class="eyebrow">Sun side</p>
-      <h2>Daylight has a side.</h2>
-      <p>The app flies the route from departure to arrival and asks, each minute, which windows face the sun. Play an example. It is an illustration of the idea, not your flight.</p>
-      <div class="choices" role="group" aria-label="Example flights">
-        <button type="button" data-flight="east" aria-pressed="true">Morning, flying east</button>
-        <button type="button" data-flight="west" aria-pressed="false">Afternoon, flying west</button>
-        <button type="button" data-flight="night" aria-pressed="false">A red-eye</button>
-      </div>
+  <section class="section" id="cabin" aria-labelledby="cabin-title">
+    <div class="section-head reveal">
+      <p class="eyebrow">A real seat map</p>
+      <h2 id="cabin-title">Tap a seat. Read the reason.</h2>
+      <p>This is the app’s own drawing of British Airways’ cabins, from the airline’s published seat map and Airbus’s door positions. Every dot is the app’s score.</p>
     </div>
-    <div class="film" data-sun>
-      <div class="film-frame" data-stage>
-        <img src="/assets/img/window-sun.jpg" alt="">
-        <div class="sun-shade"></div>
-        <div class="sun-glow"></div>
-      </div>
-      <div class="film-ui">
-        <div class="transport">
-          <button type="button" class="play" data-play aria-pressed="false">Play</button>
-          <div class="scrub" data-scrub role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="500" aria-label="Moment in the flight" aria-orientation="horizontal">
-            <span class="scrub-fill"></span>
-            <span class="scrub-thumb"></span>
+    <div class="cabin-demo" data-cabin-demo>
+      <div class="phone reveal">
+        <div class="phone-screen">
+          <div class="map-bar">
+            <b data-cabin-name>Airbus A350-1000</b>
+            <small data-cabin-line>British Airways · 331 seats</small>
+            <div class="legend" data-cabin-legend></div>
           </div>
-          <p class="caption" data-caption aria-live="polite"></p>
+          <div class="map-scroll" data-map-scroll tabindex="0" aria-label="Seat map. Scroll for more rows.">
+            <div class="map-canvas" data-map-canvas>
+              <p class="map-loading">Drawing the cabin…</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="seat-panel reveal">
+        <div class="segmented" role="group" aria-label="Aircraft">
+          <button type="button" data-cabin="ba-35k" aria-pressed="true">A350-1000 · long haul</button>
+          <button type="button" data-cabin="ba-32n" aria-pressed="false">A320neo · short haul</button>
+        </div>
+        <aside class="card seat-card" aria-live="polite" data-seat-card>
+          <div class="head"><h3 data-seat-name>Seat</h3><span class="chip standard" data-seat-tier></span></div>
+          <p class="section-name" data-seat-section></p>
+          <p class="summary" data-seat-summary></p>
+          <ul class="reasons" data-seat-reasons></ul>
+          <p class="seat-score"><span>Seat score</span><span data-seat-score></span></p>
+        </aside>
+        <div class="try" data-try aria-label="Seats worth a look"></div>
+        <p class="fineprint">Drawn by the app’s code from its catalogue. Scores compare seats in the same cabin. In the app, the map also shows the sunny windows for your flight.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sun" aria-labelledby="sun-title">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">Sun side</p>
+        <h2 id="sun-title">Daylight has a side.</h2>
+        <p class="lede">The app flies your route minute by minute and asks which windows face the sun. Window people choose the light. Sleepers choose the shade.</p>
+        <div class="segmented" role="group" aria-label="Example flights">
+          <button type="button" data-flight="east" aria-pressed="true">Morning, east</button>
+          <button type="button" data-flight="west" aria-pressed="false">Afternoon, west</button>
+          <button type="button" data-flight="night" aria-pressed="false">Red-eye</button>
+        </div>
+        <p class="fineprint">An illustration of the idea, not your flight.</p>
+      </div>
+      <div class="film reveal" data-sun>
+        <div class="film-frame" data-stage>
+          <img src="/assets/img/window-sun.jpg" alt="A window seat, the light changing with the moment in the flight." loading="lazy">
+          <div class="sun-shade"></div>
+          <div class="sun-glow"></div>
+        </div>
+        <div class="film-ui">
+          <div class="transport">
+            <button type="button" class="play" data-play aria-pressed="false"><svg viewBox="0 0 12 12"><use href="#i-play"/></svg><span>Play</span></button>
+            <div class="scrub" data-scrub role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="500" aria-label="Moment in the flight" aria-orientation="horizontal">
+              <span class="scrub-fill"></span>
+              <span class="scrub-thumb"></span>
+            </div>
+            <p class="caption" data-caption aria-live="polite"></p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="stage" id="air">
-    <div class="stage-copy">
-      <p class="eyebrow">The air</p>
-      <h2>Where the bumps are.</h2>
-      <p>A forecast from a weather model, along the route. Play this example. It is not a live forecast, it does not see thunderstorms, and the app never treats it as a promise.</p>
-    </div>
-    <div class="film air" data-air>
-      <div class="air-strip" data-strip data-scrub role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" aria-label="Moment along the route" aria-orientation="horizontal"></div>
-      <svg class="air-route" viewBox="0 0 640 200" role="img" aria-label="An example route, mostly smooth, with a moderate stretch in the middle.">
-        <path data-track fill="none" stroke="rgba(0,0,0,0.55)" stroke-width="9" stroke-linecap="round"></path>
-        <g data-runs></g>
-        <g data-plane>
-          <path fill="#f3efe6" d="M11 0 L-3 5.2 L-1.4 1.4 L-9 2.6 L-9 -2.6 L-1.4 -1.4 L-3 -5.2 Z"/>
-        </g>
-        <text x="28" y="186" fill="#a39b90" font-size="12" letter-spacing="2">DEPART</text>
-        <text x="560" y="156" fill="#a39b90" font-size="12" letter-spacing="2">ARRIVE</text>
-      </svg>
-      <div class="film-ui">
-        <p class="verdict" data-verdict>Mostly smooth, some bumpy stretches</p>
-        <div class="transport">
-          <button type="button" class="play" data-play aria-pressed="false">Play</button>
-          <p class="caption" data-caption aria-live="polite"></p>
+  <section class="section" id="air" aria-labelledby="air-title">
+    <div class="split flip">
+      <div class="reveal">
+        <p class="eyebrow">Turbulence</p>
+        <h2 id="air-title">Where the bumps are.</h2>
+        <p class="lede">A forecast from a weather model along your route, on the flight page. Press Feel the flight and the plane flies it, shaking through the bumps — on iPhone, the phone knocks with them.</p>
+        <p class="fineprint">An example forecast for a London to New York morning. It is not live, it can’t see thunderstorms or mountain waves, and the app never treats it as a promise.</p>
+      </div>
+      <div class="card turb reveal" data-turbulence>
+        <p class="turb-title"><svg><use href="#i-wind"/></svg>Turbulence</p>
+        <span class="tchip">Moderate</span>
+        <div>
+          <p class="turb-verdict">Mostly smooth, some bumpy stretches</p>
+          <p class="turb-sentence">The bumpiest part: about 40 min of moderate bumps, around 3 h 5 m in.</p>
         </div>
+        <div>
+          <div class="timeline" data-timeline role="slider" tabindex="0" aria-label="Turbulence along the flight" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+        </div>
+        <div class="ends"><span>LHR 7:20 AM</span><span>JFK 10:05 AM</span></div>
+        <p class="turb-note">Smooth for 6 h 25 m of 7 h 45 m</p>
+        <div class="turb-map globe" data-turb-map></div>
+        <button type="button" class="play" data-turb-play aria-pressed="false"><svg viewBox="0 0 12 12"><use href="#i-play"/></svg><span>Feel the flight</span></button>
+        <p class="turb-note" data-turb-caption aria-live="polite">A forecast, not a promise: it can’t see thunderstorms or mountain waves. Keep your seat belt fastened when seated.</p>
       </div>
     </div>
   </section>
 
-  <section class="band" id="cabin">
-    <div class="band-copy">
-      <p class="eyebrow">An illustration</p>
-      <h2>Tap a seat. Read the reason.</h2>
-      <p>This cabin is drawn for the page. It is not an airline’s map, and the scores are examples of how SeatGuru explains a seat. The maps in the app come from the airline’s own seat map and the manufacturer’s door positions.</p>
+  <section class="section" aria-labelledby="screens-title">
+    <div class="section-head reveal">
+      <p class="eyebrow">The app</p>
+      <h2 id="screens-title">Your flight, from the gate to the window.</h2>
     </div>
-    <div class="deck">
-      <div class="cabin plane" data-cabin>
-        <svg viewBox="0 0 400 560" role="group" aria-label="A cabin drawn like the seat map, nose at the top. The right-hand windows are in the sun.">
-          <defs>
-            <symbol id="eco" viewBox="0 0 30 40">
-              <rect x="4" y="5" width="22" height="33" rx="5" fill="oklch(0.05 0 0)" opacity="0.35"/>
-              <rect x="0.5" y="13" width="5" height="18" rx="2.2" fill="oklch(0.44 0.014 250)"/>
-              <rect x="24.5" y="13" width="5" height="18" rx="2.2" fill="oklch(0.44 0.014 250)"/>
-              <rect x="7" y="19" width="16" height="17" rx="4.5" fill="oklch(0.70 0.08 250)"/>
-              <rect x="9.5" y="27" width="11" height="5.5" rx="2.2" fill="oklch(0.62 0.01 250)"/>
-              <rect x="7.2" y="3.5" width="15.6" height="18" rx="4.5" fill="oklch(0.58 0.09 250)"/>
-              <rect x="10" y="7" width="10" height="10" rx="3" fill="none" stroke="oklch(0.70 0.08 250)" stroke-opacity="0.55"/>
-            </symbol>
-          </defs>
-          <path fill="oklch(0.22 0.012 250)" stroke="oklch(0.50 0.012 250)" d="M6 430 L68 392 L68 498 L18 526 Z"/>
-          <path fill="oklch(0.22 0.012 250)" stroke="oklch(0.50 0.012 250)" d="M394 430 L332 392 L332 498 L382 526 Z"/>
-          <path fill="oklch(0.30 0.012 250)" stroke="oklch(0.50 0.012 250)" stroke-width="1.5" d="M200 12 C292 12 336 58 336 118 L336 470 C336 528 272 552 200 552 C128 552 64 528 64 470 L64 118 C64 58 108 12 200 12 Z"/>
-          <path fill="oklch(0.25 0.015 250)" d="M200 58 C276 58 308 96 308 146 L308 462 C308 508 258 530 200 530 C142 530 92 508 92 462 L92 146 C92 96 124 58 200 58 Z"/>
-          <rect x="248" y="146" width="60" height="316" fill="oklch(0.82 0.15 78)" opacity="0.12"/>
-          <rect x="66" y="118" width="8" height="13" rx="3" fill="oklch(0.70 0.08 230)"/><rect x="322" y="116" width="16" height="17" rx="6" fill="oklch(0.82 0.15 78)" opacity="0.3"/><rect x="326" y="118" width="8" height="13" rx="3" fill="oklch(0.82 0.15 78)"/><rect x="66" y="140" width="8" height="13" rx="3" fill="oklch(0.70 0.08 230)"/><rect x="322" y="138" width="16" height="17" rx="6" fill="oklch(0.82 0.15 78)" opacity="0.3"/><rect x="326" y="140" width="8" height="13" rx="3" fill="oklch(0.82 0.15 78)"/><rect x="66" y="162" width="8" height="13" rx="3" fill="oklch(0.70 0.08 230)"/><rect x="322" y="160" width="16" height="17" rx="6" fill="oklch(0.82 0.15 78)" opacity="0.3"/><rect x="326" y="162" width="8" height="13" rx="3" fill="oklch(0.82 0.15 78)"/><rect x="66" y="184" width="8" height="13" rx="3" fill="oklch(0.70 0.08 230)"/><rect x="322" y="182" width="16" height="17" rx="6" fill="oklch(0.82 0.15 78)" opacity="0.3"/><rect x="326" y="184" width="8" height="13" rx="3" fill="oklch(0.82 0.15 78)"/><rect x="66" y="206" width="8" height="13" rx="3" fill="oklch(0.70 0.08 230)"/><rect x="322" y="204" width="16" height="17" rx="6" fill="oklch(0.82 0.15 78)" opacity="0.3"/><rect x="326" y="206" width="8" height="13" rx="3" fill="oklch(0.82 0.15 78)"/><rect x="66" y="228" width="8" height="13" rx="3" fill="oklch(0.70 0.08 230)"/><rect x="322" y="226" width="16" height="17" rx="6" fill="oklch(0.82 0.15 78)" opacity="0.3"/><rect x="326" y="228" width="8" height="13" rx="3" fill="oklch(0.82 0.15 78)"/><rect x="66" y="250" width="8" height="13" rx="3" fill="oklch(0.70 0.08 230)"/><rect x="322" y="248" width="16" height="17" rx="6" fill="oklch(0.82 0.15 78)" opacity="0.3"/><rect x="326" y="250" width="8" height="13" rx="3" fill="oklch(0.82 0.15 78)"/><rect x="66" y="272" width="8" height="13" rx="3" fill="oklch(0.70 0.08 230)"/><rect x="322" y="270" width="16" height="17" rx="6" fill="oklch(0.82 0.15 78)" opacity="0.3"/><rect x="326" y="272" width="8" height="13" rx="3" fill="oklch(0.82 0.15 78)"/><rect x="66" y="294" width="8" height="13" rx="3" fill="oklch(0.70 0.08 230)"/><rect x="322" y="292" width="16" height="17" rx="6" fill="oklch(0.82 0.15 78)" opacity="0.3"/><rect x="326" y="294" width="8" height="13" rx="3" fill="oklch(0.82 0.15 78)"/><rect x="66" y="316" width="8" height="13" rx="3" fill="oklch(0.70 0.08 230)"/><rect x="322" y="314" width="16" height="17" rx="6" fill="oklch(0.82 0.15 78)" opacity="0.3"/><rect x="326" y="316" width="8" height="13" rx="3" fill="oklch(0.82 0.15 78)"/><rect x="66" y="338" width="8" height="13" rx="3" fill="oklch(0.70 0.08 230)"/><rect x="322" y="336" width="16" height="17" rx="6" fill="oklch(0.82 0.15 78)" opacity="0.3"/><rect x="326" y="338" width="8" height="13" rx="3" fill="oklch(0.82 0.15 78)"/><rect x="66" y="360" width="8" height="13" rx="3" fill="oklch(0.70 0.08 230)"/><rect x="322" y="358" width="16" height="17" rx="6" fill="oklch(0.82 0.15 78)" opacity="0.3"/><rect x="326" y="360" width="8" height="13" rx="3" fill="oklch(0.82 0.15 78)"/><rect x="66" y="382" width="8" height="13" rx="3" fill="oklch(0.70 0.08 230)"/><rect x="322" y="380" width="16" height="17" rx="6" fill="oklch(0.82 0.15 78)" opacity="0.3"/><rect x="326" y="382" width="8" height="13" rx="3" fill="oklch(0.82 0.15 78)"/><rect x="66" y="404" width="8" height="13" rx="3" fill="oklch(0.70 0.08 230)"/><rect x="322" y="402" width="16" height="17" rx="6" fill="oklch(0.82 0.15 78)" opacity="0.3"/><rect x="326" y="404" width="8" height="13" rx="3" fill="oklch(0.82 0.15 78)"/><rect x="66" y="426" width="8" height="13" rx="3" fill="oklch(0.70 0.08 230)"/><rect x="322" y="424" width="16" height="17" rx="6" fill="oklch(0.82 0.15 78)" opacity="0.3"/><rect x="326" y="426" width="8" height="13" rx="3" fill="oklch(0.82 0.15 78)"/><rect x="66" y="448" width="8" height="13" rx="3" fill="oklch(0.70 0.08 230)"/><rect x="322" y="446" width="16" height="17" rx="6" fill="oklch(0.82 0.15 78)" opacity="0.3"/><rect x="326" y="448" width="8" height="13" rx="3" fill="oklch(0.82 0.15 78)"/><rect x="66" y="470" width="8" height="13" rx="3" fill="oklch(0.70 0.08 230)"/><rect x="322" y="468" width="16" height="17" rx="6" fill="oklch(0.82 0.15 78)" opacity="0.3"/><rect x="326" y="470" width="8" height="13" rx="3" fill="oklch(0.82 0.15 78)"/><rect x="66" y="492" width="8" height="13" rx="3" fill="oklch(0.70 0.08 230)"/><rect x="322" y="490" width="16" height="17" rx="6" fill="oklch(0.82 0.15 78)" opacity="0.3"/><rect x="326" y="492" width="8" height="13" rx="3" fill="oklch(0.82 0.15 78)"/>
-          <rect x="56" y="226" width="14" height="28" rx="2" fill="oklch(0.62 0.2 27)"/>
-          <rect x="330" y="226" width="14" height="28" rx="2" fill="oklch(0.62 0.2 27)"/>
-          <ellipse cx="176" cy="36" rx="12" ry="16" fill="oklch(0.70 0.08 230)"/>
-          <ellipse cx="224" cy="36" rx="12" ry="16" fill="oklch(0.82 0.15 78)"/>
-          <rect x="118" y="74" width="164" height="34" rx="7" fill="oklch(0.40 0.01 250)"/>
-          <text class="meta" x="200" y="96" text-anchor="middle">GALLEY</text>
-          <rect x="96" y="354" width="98" height="46" rx="7" fill="oklch(0.46 0.08 230)"/>
-          <text class="meta" x="145" y="382" text-anchor="middle">LAV</text>
-          <text class="meta" x="78" y="152">12</text><g class="seat good" role="button" tabindex="0" aria-label="12A" aria-pressed="false" data-name="12A" data-score="88" data-why="Window, ahead of the wing, and in the shade on this flight. A quiet row." transform="translate(96 128)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">A</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat mid" role="button" tabindex="0" aria-label="12B" aria-pressed="false" data-name="12B" data-score="54" data-why="Middle seat. The row is quiet, and you are still between two people." transform="translate(130 128)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">B</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat good" role="button" tabindex="0" aria-label="12C" aria-pressed="false" data-name="12C" data-score="74" data-why="Aisle, ahead of the wing. Easy to stand, no one to climb over." transform="translate(164 128)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">C</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat good" role="button" tabindex="0" aria-label="12D" aria-pressed="false" data-name="12D" data-score="76" data-why="Aisle on the sunny side, ahead of the wing. The light stays out of the window seat." transform="translate(210 128)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">D</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat mid" role="button" tabindex="0" aria-label="12E" aria-pressed="false" data-name="12E" data-score="56" data-why="Middle seat on the sunny side. Fine row, ordinary seat." transform="translate(244 128)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">E</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat good is-on" role="button" tabindex="0" aria-label="12F" aria-pressed="true" data-name="12F" data-score="93" data-why="Window, ahead of the wing, with the sun on this side for most of the flight." transform="translate(278 128)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">F</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><text class="meta" x="78" y="238">16</text><g class="seat good" role="button" tabindex="0" aria-label="16A" aria-pressed="false" data-name="16A" data-score="84" data-why="Exit row, window. More legroom, and the shade side of this illustration." transform="translate(96 214)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">A</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat mid" role="button" tabindex="0" aria-label="16B" aria-pressed="false" data-name="16B" data-score="61" data-why="Exit row, middle. The legroom is real. So is the neighbour on both sides." transform="translate(130 214)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">B</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat good" role="button" tabindex="0" aria-label="16C" aria-pressed="false" data-name="16C" data-score="90" data-why="Exit row, aisle. The legroom people book the row for, and you can get out." transform="translate(164 214)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">C</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat good" role="button" tabindex="0" aria-label="16D" aria-pressed="false" data-name="16D" data-score="89" data-why="Exit row, aisle, sunny side. Legroom, and the sun across the cabin." transform="translate(210 214)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">D</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat mid" role="button" tabindex="0" aria-label="16E" aria-pressed="false" data-name="16E" data-score="63" data-why="Exit row, middle, sunny side. More knee room than a normal middle." transform="translate(244 214)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">E</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat good" role="button" tabindex="0" aria-label="16F" aria-pressed="false" data-name="16F" data-score="91" data-why="Exit row window in the sun. Legroom and the view, if you want both." transform="translate(278 214)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">F</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><text class="meta" x="78" y="324">18</text><g class="seat poor" role="button" tabindex="0" aria-label="18A" aria-pressed="false" data-name="18A" data-score="36" data-why="Window, with the lavatory just behind. The score drops for the traffic, not the view." transform="translate(96 300)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">A</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat poor" role="button" tabindex="0" aria-label="18B" aria-pressed="false" data-name="18B" data-score="34" data-why="Middle, and the lavatory queue forms beside this row." transform="translate(130 300)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">B</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat poor" role="button" tabindex="0" aria-label="18C" aria-pressed="false" data-name="18C" data-score="40" data-why="Aisle next to the lavatory. People stop here." transform="translate(164 300)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">C</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat poor" role="button" tabindex="0" aria-label="18D" aria-pressed="false" data-name="18D" data-score="42" data-why="Aisle on the sunny side, still next to the lavatory. The sun does not fix the queue." transform="translate(210 300)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">D</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat poor" role="button" tabindex="0" aria-label="18E" aria-pressed="false" data-name="18E" data-score="38" data-why="Middle seat beside the lavatory. Little to recommend it." transform="translate(244 300)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">E</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat poor" role="button" tabindex="0" aria-label="18F" aria-pressed="false" data-name="18F" data-score="41" data-why="Window and sun, with the lavatory behind. A nice view of a busy row." transform="translate(278 300)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">F</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><text class="meta" x="78" y="448">24</text><g class="seat mid" role="button" tabindex="0" aria-label="24A" aria-pressed="false" data-name="24A" data-score="58" data-why="Window over the wing. You fly above the wing rather than beside the sky." transform="translate(96 424)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">A</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat mid" role="button" tabindex="0" aria-label="24B" aria-pressed="false" data-name="24B" data-score="46" data-why="Middle, over the wing. The wing also blocks some of the cabin noise." transform="translate(130 424)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">B</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat mid" role="button" tabindex="0" aria-label="24C" aria-pressed="false" data-name="24C" data-score="64" data-why="Aisle over the wing. A steady seat, nothing special." transform="translate(164 424)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">C</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat mid" role="button" tabindex="0" aria-label="24D" aria-pressed="false" data-name="24D" data-score="65" data-why="Aisle, sunny side, over the wing." transform="translate(210 424)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">D</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat mid" role="button" tabindex="0" aria-label="24E" aria-pressed="false" data-name="24E" data-score="48" data-why="Middle over the wing, on the sunny side." transform="translate(244 424)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">E</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g><g class="seat mid" role="button" tabindex="0" aria-label="24F" aria-pressed="false" data-name="24F" data-score="60" data-why="Window over the wing, in the sun. The wing takes the lower half of the view." transform="translate(278 424)"><use href="#eco" width="30" height="40"/><circle class="dot" cx="15" cy="1.5" r="3.2"/><text x="15" y="22">F</text><rect class="pick" x="-3" y="-4" width="36" height="48" rx="7"/></g>
-        </svg>
+    <div class="devices">
+      <figure class="device reveal">
+        <div class="frame"><img src="/assets/img/app/trips.webp" width="660" height="1434" loading="lazy" alt="Trips: a globe with this year’s routes, and the next flight as a boarding pass."></div>
+        <figcaption>Trips<small>Every flight, on the globe</small></figcaption>
+      </figure>
+      <figure class="device reveal">
+        <div class="frame"><img src="/assets/img/app/flight.webp" width="660" height="1434" loading="lazy" alt="A flight page: BA 117 to New York, the aircraft, and the sun on the left for about six hours."></div>
+        <figcaption>The flight<small>Aircraft, times and the sun</small></figcaption>
+      </figure>
+      <figure class="device reveal">
+        <div class="frame"><img src="/assets/img/app/avoid-35A.webp" width="660" height="1434" loading="lazy" alt="The seat map with seat 35A open: better to avoid, next to the toilets."></div>
+        <figcaption>The seat map<small>Every seat, with its reason</small></figcaption>
+      </figure>
+      <figure class="device reveal">
+        <div class="frame"><img src="/assets/img/app/airport-lhr.webp" width="660" height="1434" loading="lazy" alt="Heathrow on the night-side globe, with the routes flown from it."></div>
+        <figcaption>Airports<small>Where you can fly from here</small></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="share" aria-labelledby="share-title">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">Pass it on</p>
+        <h2 id="share-title">Share the flight, not a screenshot.</h2>
+        <p class="lede">From a flight in the app, share a link. Anyone can open it and see the airline, the route, the times and the aircraft. With SeatGuru installed, it opens on that flight’s seat map.</p>
       </div>
-      <aside class="seat-card" aria-live="polite">
-        <p class="eyebrow">Seat</p>
-        <p class="seat-name" id="seat-name">12F</p>
-        <p class="seat-score"><span id="seat-score">93</span></p>
-        <p class="seat-why" id="seat-why">Window, ahead of the wing, with the sun on this side for most of the flight.</p>
-      </aside>
+      <div class="share-stage reveal">
+        <div class="pass" aria-label="An example of a shared flight">
+          <div class="pass-top"><span class="airline"><i>BA</i>British Airways</span><span class="number">BA 117</span></div>
+          <div class="pass-route">
+            <div><p class="code">LHR</p><p class="city">London</p></div>
+            <div class="pass-line"><svg viewBox="0 0 22 22"><use href="#i-plane"/></svg></div>
+            <div><p class="code">JFK</p><p class="city">New York</p></div>
+          </div>
+          <div class="pass-cut"></div>
+          <div class="pass-facts">
+            <p><small>Departs</small>7:20 AM</p>
+            <p><small>Arrives</small>10:05 AM</p>
+            <p><small>Aircraft</small>A350-1000</p>
+          </div>
+          <p class="pass-sun"><svg viewBox="0 0 24 24"><use href="#i-sun"/></svg>Sun mostly on the left</p>
+        </div>
+        <p class="share-url">flightseatapp.com/flight/?f=BA117&amp;d=…</p>
+      </div>
     </div>
   </section>
 
-  <section class="poster" id="share">
-    <img src="/assets/img/aisle.jpg" alt="An empty aisle at dusk, sun on one side of the cabin.">
-    <div class="poster-copy">
-      <p class="eyebrow">Pass it on</p>
-      <h2>Share the flight, not a screenshot.</h2>
-      <p>From a flight in the app, share a link. Anyone can open it and see the airline, the route, the times and the aircraft. With SeatGuru installed, the link opens on that flight’s seat map.</p>
-    </div>
-  </section>
-
-  <section class="close">
-    <h2>On iPhone. The maps work in the air.</h2>
-    <p>Seat maps are in the app, so they open without a connection. Flight times need one.</p>
-    <a class="button" href="https://apps.apple.com/app/id6824291797?ct=close">Download for iPhone</a>
+  <section class="space close" aria-labelledby="close-title">
+    <img class="app-icon" src="/assets/img/icon-180.png" width="96" height="96" alt="">
+    <h2 id="close-title">On iPhone. The maps work in the air.</h2>
+    <p>Seat maps are in the app, so they open without a connection. Flight times and forecasts need one.</p>
+    <div class="actions"><a class="button on-dark" href="https://apps.apple.com/app/id6824291797?ct=close">Download for iPhone</a></div>
   </section>
 </main>
 <footer class="foot">
@@ -181,8 +247,11 @@
   <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="mailto:info@musicaistudio.app">info@musicaistudio.app</a></p>
 </footer>
 
-<script src="/assets/js/site.js?v=3c4b9fdebc"></script>
-<script src="/assets/js/cabin.js?v=3c4b9fdebc"></script>
-<script src="/assets/js/films.js?v=3c4b9fdebc"></script>
+<script src="/assets/js/site.js?v=0205897e06"></script>
+<script src="/assets/js/globe.js?v=0205897e06"></script>
+<script src="/assets/js/home.js?v=0205897e06"></script>
+<script src="/assets/js/cabin.js?v=0205897e06"></script>
+<script src="/assets/js/films.js?v=0205897e06"></script>
+<script src="/assets/js/turbulence.js?v=0205897e06"></script>
 </body>
 </html>

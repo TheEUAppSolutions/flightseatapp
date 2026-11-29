@@ -1,8 +1,15 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14181f" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="stylesheet" href="/assets/css/site.css?v=0205897e06">
+<script>document.documentElement.classList.add("js");</script>
+
 <meta name="apple-itunes-app" content="app-id=6824291797">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://flightseatapp.com/flight/">
@@ -12,51 +19,83 @@
 <meta property="og:title" content="A flight on SeatGuru">
 <meta property="og:description" content="The route, the times and the aircraft. Open the seat map in SeatGuru.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#09101c">
-<link rel="stylesheet" href="/assets/css/site.css?v=3c4b9fdebc">
+<meta property="og:image" content="https://flightseatapp.com/assets/img/cabin-night.jpg">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plane" viewBox="-11 -11 22 22"><path d="M10.5 0C10.5-1.1 9.6-1.55 8.6-1.55H3.3L-2.3-9.7H-4.6L-1.5-1.55H-6.3L-8.3-4.3H-10L-8.7 0L-10 4.3H-8.3L-6.3 1.55H-1.5L-4.6 9.7H-2.3L3.3 1.55H8.6C9.6 1.55 10.5 1.1 10.5 0Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M5.1 18.9l1.7-1.7M17.2 6.8l1.7-1.7"/></g></symbol>
+  <symbol id="i-seat" viewBox="0 0 24 24"><path fill="currentColor" d="M7.5 3h6a2.5 2.5 0 0 1 2.5 2.5V12H7.5A2.5 2.5 0 0 1 5 9.5v-4A2.5 2.5 0 0 1 7.5 3Zm-3 10.5h12.2a2.3 2.3 0 0 1 2.3 2.3V18H6.8a2.3 2.3 0 0 1-2.3-2.3v-2.2ZM7 19.2h2.2V22H7zm8.3 0h2.2V22h-2.2z"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 8.5h11a3 3 0 1 0-3-3M3 12.5h16a3 3 0 1 1-3 3M3 16.5h8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 12 12"><path d="M2 1.2v9.6c0 .6.6.9 1.1.6l7.6-4.8a.7.7 0 0 0 0-1.2L3.1.6C2.6.3 2 .6 2 1.2Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 12 12"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></symbol>
+</svg>
+
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="mark" href="/">SeatGuru</a>
-  <nav aria-label="Pages">
-    <a href="/#sun">Sun side</a>
-    <a href="/#air">The air</a>
-    <a href="/#cabin">The cabin</a>
-    <a class="button small" href="https://apps.apple.com/app/id6824291797?ct=nav">Get the app</a>
-  </nav>
+  <div class="top-in">
+    <a class="mark" href="/"><img src="/assets/img/icon-96.webp" width="30" height="30" alt="">SeatGuru</a>
+    <nav aria-label="Pages">
+      <a href="/#cabin">Seat maps</a>
+      <a href="/#sun">Sun side</a>
+      <a href="/#air">Turbulence</a>
+      <a class="button small" href="https://apps.apple.com/app/id6824291797?ct=nav">Get the app</a>
+    </nav>
+  </div>
 </header>
 
-<main id="main" class="flight-main">
-  <article class="pass" id="pass">
-    <p class="eyebrow">SeatGuru · a shared flight</p>
-    <h1 id="flight-number">A shared flight</h1>
-    <p class="when" id="flight-when"></p>
-    <div class="route" id="flight-route" hidden>
+<main id="main">
+  <section class="space flight-hero" aria-labelledby="flight-number">
+    <div class="globe" data-flight-globe></div>
+    <div class="flight-in">
       <div>
-        <p class="city" id="origin-city"></p>
-        <p class="code" id="origin-code"></p>
-        <p class="clock" id="origin-time"></p>
-      </div>
-      <p class="arrow" aria-hidden="true">→</p>
-      <div>
-        <p class="city" id="destination-city"></p>
-        <p class="code" id="destination-code"></p>
-        <p class="clock" id="destination-time"></p>
+        <article class="pass" id="pass">
+          <div class="pass-top">
+            <span class="airline"><i id="airline-code" aria-hidden="true">✈︎</i><span id="airline-name">A shared flight</span></span>
+            <h1 class="number" id="flight-number">SeatGuru</h1>
+          </div>
+          <div class="pass-route" id="flight-route">
+            <div><p class="code" id="origin-code">———</p><p class="city" id="origin-city">&nbsp;</p></div>
+            <div class="pass-line"><svg viewBox="0 0 22 22"><use href="#i-plane"/></svg></div>
+            <div><p class="code" id="destination-code">———</p><p class="city" id="destination-city">&nbsp;</p></div>
+          </div>
+          <div class="pass-cut"></div>
+          <div class="pass-facts">
+            <p><small>Date</small><span id="flight-when">—</span></p>
+            <p><small>Departs</small><span id="origin-time">—</span></p>
+            <p><small>Arrives</small><span id="destination-time">—</span></p>
+          </div>
+          <div class="pass-facts" style="margin-top:14px">
+            <p style="grid-column: span 3"><small>Aircraft</small><span id="flight-aircraft">—</span></p>
+          </div>
+          <p class="pass-sun" id="flight-sun" hidden><svg viewBox="0 0 24 24"><use href="#i-sun"/></svg><span></span></p>
+        </article>
+        <p class="flight-status" id="flight-status" aria-live="polite">Looking up this flight…</p>
+        <div class="actions">
+          <a class="button on-dark" id="open-app" href="seatguru://flight">Open in SeatGuru</a>
+          <a class="button glass" href="https://apps.apple.com/app/id6824291797?ct=flight">Get the app</a>
+        </div>
       </div>
     </div>
-    <p class="facts" id="flight-facts"></p>
-    <p class="sunline" id="flight-sun"></p>
-    <p class="status" id="flight-status">Looking up this flight…</p>
-    <div class="actions">
-      <a class="button" id="open-app" href="seatguru://flight">Open in SeatGuru</a>
-      <a class="button ghost" href="https://apps.apple.com/app/id6824291797?ct=flight">Get SeatGuru on the App Store</a>
+  </section>
+
+  <section class="section" aria-labelledby="inapp-title">
+    <div class="split">
+      <div>
+        <p class="eyebrow">In the app</p>
+        <h2 id="inapp-title">The seat map is in SeatGuru.</h2>
+        <p class="lede">This page shows the flight. The app draws the cabin of the aircraft on it, scores every seat, and works out which side the sun is on and where the bumps are. The maps open offline, including in the air.</p>
+        <div class="actions"><a class="button" href="https://apps.apple.com/app/id6824291797?ct=flight-inapp"><img class="icon" src="/assets/img/icon-96.webp" width="26" height="26" alt="">Download for iPhone</a><a class="textlink" href="/">About SeatGuru</a></div>
+      </div>
+      <div class="devices pair">
+        <figure class="device">
+          <div class="frame"><img src="/assets/img/app/nose.webp" width="660" height="1434" loading="lazy" alt="A seat map in SeatGuru, drawn from the nose: the doors, the galleys and the first rows of business suites."></div>
+        </figure>
+        <figure class="device">
+          <div class="frame"><img src="/assets/img/app/flight.webp" width="660" height="1434" loading="lazy" alt="A flight in SeatGuru: the route, the aircraft, and the sun on the left."></div>
+        </figure>
+      </div>
     </div>
-  </article>
-  <section class="flight-aside">
-    <h2>The seat map is in the app.</h2>
-    <p>This page shows the flight. SeatGuru draws the cabin of the aircraft on it, scores every seat, and works out which side the sun is on. It is an iPhone app. The maps open offline, including in the air.</p>
-    <p><a class="textlink" href="/">About SeatGuru</a></p>
   </section>
 </main>
 <footer class="foot">
@@ -64,7 +103,8 @@
   <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="mailto:info@musicaistudio.app">info@musicaistudio.app</a></p>
 </footer>
 
-<script src="/assets/js/site.js?v=3c4b9fdebc"></script>
-<script src="/assets/js/flight.js?v=3c4b9fdebc"></script>
+<script src="/assets/js/site.js?v=0205897e06"></script>
+<script src="/assets/js/globe.js?v=0205897e06"></script>
+<script src="/assets/js/flight.js?v=0205897e06"></script>
 </body>
 </html>
