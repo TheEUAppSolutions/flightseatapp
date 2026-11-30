@@ -81,7 +81,9 @@
   // (open=app). A seatguru:// link without the app only gets Safari's "address is invalid".
   var app = "https://share.flightseatapp.com/flight/?f=" + encodeURIComponent(flightCode) + "&d=" + encodeURIComponent(day) +
     (originCode ? "&o=" + encodeURIComponent(originCode) : "") + "&open=app";
-  ["open-app", "open-app-cabin"].forEach(function (id) { if ($(id)) $(id).setAttribute("href", app); });
+  // The bar's Get the app takes the same way, so the flight comes through the install (Evandro,
+  // 30 Nov 2026: Safari's banner and the bar already offer the app; the hero's two buttons went).
+  ["open-app-nav", "open-app-cabin"].forEach(function (id) { if ($(id)) $(id).setAttribute("href", app); });
   ["destination-code", "origin-time", "destination-time", "flight-aircraft", "flight-tail"].forEach(function (id) {
     if (id === "destination-code" || !$(id).textContent || $(id).textContent === "—") $(id).classList.add("skeleton");
   });
